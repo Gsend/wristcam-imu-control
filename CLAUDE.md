@@ -29,7 +29,9 @@ Owner: Gilad — CV/ML engineer (segmentation, 6-DoF tracking, signal processing
 
 - `stage1_baseline/hand_stream.py` — runs MediaPipe Hand Landmarker (unmodified, `VIDEO` mode) on a camera index / video file / stream URL; emits one JSON line per frame with 21 points as `image` (normalized), `pixels`, `world` (metres), plus `t_ms`, `wall_ms`, `latency_ms`. Sinks: `stdout`, `.jsonl` file, `udp://host:port` (repeat `--out`). `--preview` draws the skeleton. `--save-video x.mkv` saves the raw frames (lossless FFV1; `.avi`/`.mp4` lossy) plus `x.mkv.frames.csv` (frame, t_ms, wall_ms) for re-running Stage 1b on the same frames.
 - `stage1_baseline/udp_listen.py` — minimal UDP consumer.
-- Tested only with a mocked model (the cloud sandbox could not download the `.task` file) — **first real run on the Mac is pending**.
+- `watch_app/` — WristMouse Wear OS app (Kotlin) for the Galaxy Watch8: streams gyro + linear acceleration (~100 Hz) over UDP to the Mac (`type,timestamp_ns,x,y,z` lines, port 5005). See `watch_app/README.md` for build, packet format and known issues (pending: bind socket to Wi-Fi). Original Android Studio project still at `~/AndroidStudioProjects/WristMouse`.
+- `watch_app/receive.py` — Mac receiver: gyro → cursor velocity (pyautogui). This is the Stage 3/4 starting point.
+- `hand_stream.py` was tested only with a mocked model (the cloud sandbox could not download the `.task` file) — **first real run on the Mac is pending**.
 
 Run:
 
